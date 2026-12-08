@@ -12,3 +12,15 @@ ARQUIVO_LOG = LOG_DIR / "execucao.log"
 
 KAGGLE_DATASET = "olistbr/brazilian-ecommerce"
 URL_IBGE_ESTADOS = "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+
+ARQ_PEDIDOS = "olist_orders_dataset.csv"
+ARQ_ITENS = "olist_order_items_dataset.csv"
+ARQ_CLIENTES = "olist_customers_dataset.csv"
+ARQ_PRODUTOS = "olist_products_dataset.csv"
+ARQ_PAGAMENTOS = "olist_order_payments_dataset.csv"
+ARQ_AVALIACOES = "olist_order_reviews_dataset.csv"
+ARQ_VENDEDORES = "olist_sellers_dataset.csv"
+ARQ_TRADUCAO = "product_category_name_translation.csv"
+ARQ_ESTADOS = "estados_ibge.json"
+
+ARQ_STAGE = "vendas.parquet"

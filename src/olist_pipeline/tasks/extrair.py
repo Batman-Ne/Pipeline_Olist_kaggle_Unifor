@@ -6,6 +6,7 @@ import kagglehub
 import pandas as pd
 import requests
 
+from olist_pipeline import config
 from olist_pipeline.config import KAGGLE_DATASET, RAW_DIR, URL_IBGE_ESTADOS
 from olist_pipeline.excecoes import ExtracaoError
 from olist_pipeline.task import Task
@@ -17,7 +18,7 @@ logger = get_logger()
 # arquivos da Olist usados na pipeline e as colunas que não podem faltar em cada um.
 # o de geolocalização ficou de fora: tem 1 milhão de linhas e não entra nas análises
 ARQUIVOS_OLIST = {
-    "olist_orders_dataset.csv": [
+    config.ARQ_PEDIDOS: [
         "order_id",
         "customer_id",
         "order_status",
@@ -25,16 +26,15 @@ ARQUIVOS_OLIST = {
         "order_delivered_customer_date",
         "order_estimated_delivery_date",
     ],
-    "olist_order_items_dataset.csv": ["order_id", "product_id", "seller_id", "price", "freight_value"],
-    "olist_customers_dataset.csv": ["customer_id", "customer_unique_id", "customer_state"],
-    "olist_products_dataset.csv": ["product_id", "product_category_name"],
-    "olist_order_payments_dataset.csv": ["order_id", "payment_type", "payment_value"],
-    "olist_order_reviews_dataset.csv": ["order_id", "review_score"],
-    "olist_sellers_dataset.csv": ["seller_id", "seller_state"],
-    "product_category_name_translation.csv": ["product_category_name", "product_category_name_english"],
+    config.ARQ_ITENS: ["order_id", "order_item_id", "product_id", "seller_id", "price", "freight_value"],
+    config.ARQ_CLIENTES: ["customer_id", "customer_unique_id", "customer_state"],
+    config.ARQ_PRODUTOS: ["product_id", "product_category_name"],
+    config.ARQ_PAGAMENTOS: ["order_id", "payment_type", "payment_installments", "payment_value"],
+    config.ARQ_AVALIACOES: ["order_id", "review_score"],
+    config.ARQ_VENDEDORES: ["seller_id", "seller_state"],
+    config.ARQ_TRADUCAO: ["product_category_name", "product_category_name_english"],
 }
 
-ARQUIVO_ESTADOS = "estados_ibge.json"
 MINIMO_LINHAS = 10_000
 
 
@@ -74,7 +74,7 @@ class Extrair(Task):
         logger.info(f"Extrair: {len(faltando)} arquivo(s) copiados do Kaggle para data/raw")
 
     def extrair_estados(self):
-        destino = RAW_DIR / ARQUIVO_ESTADOS
+        destino = RAW_DIR / config.ARQ_ESTADOS
 
         try:
             estados = buscar_estados()
