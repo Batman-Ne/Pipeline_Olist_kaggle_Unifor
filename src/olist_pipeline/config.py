@@ -24,3 +24,4 @@ ARQ_TRADUCAO = "product_category_name_translation.csv"
 ARQ_ESTADOS = "estados_ibge.json"
 
 ARQ_STAGE = "vendas.parquet"
+ARQ_BANCO = "olist.db"
