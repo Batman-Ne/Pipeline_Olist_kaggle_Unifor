@@ -43,8 +43,7 @@ def retry(tentativas=3, espera=2, excecoes=(Exception,)):
                     if tentativa == tentativas:
                         raise
                     logger.warning(
-                        f"{func.__name__}: tentativa {tentativa}/{tentativas} falhou "
-                        f"({type(erro).__name__})"
+                        f"{func.__name__}: tentativa {tentativa}/{tentativas} falhou ({type(erro).__name__})"
                     )
                     time.sleep(espera)
 

@@ -23,3 +23,14 @@ py-modules = ["main"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.optional-dependencies]
+dev = ["pre-commit", "ruff"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/F: erros básicos, I: ordem dos imports, B: bugs comuns, UP: sintaxe moderna
+select = ["E", "F", "I", "B", "UP"]

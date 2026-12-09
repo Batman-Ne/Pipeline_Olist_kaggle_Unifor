@@ -13,9 +13,7 @@ def get_logger(nome="pipeline"):
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 
     handler = logging.FileHandler(ARQUIVO_LOG, encoding="utf-8")
-    handler.setFormatter(
-        logging.Formatter("[%(asctime)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
-    )
+    handler.setFormatter(logging.Formatter("[%(asctime)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S"))
 
     logger.addHandler(handler)
     logger.setLevel(logging.INFO)

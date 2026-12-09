@@ -80,7 +80,9 @@ class Transformar(Task):
         try:
             return pd.read_csv(RAW_DIR / arquivo, **kwargs)
         except FileNotFoundError as erro:
-            raise TransformacaoError(f"{arquivo} não encontrado em data/raw, a extração foi executada?") from erro
+            raise TransformacaoError(
+                f"{arquivo} não encontrado em data/raw, a extração foi executada?"
+            ) from erro
 
     def tratar_pedidos(self):
         colunas_data = [
