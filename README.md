@@ -7,7 +7,8 @@ e a API de localidades do IBGE.
 
 ## Sobre o projeto
 
-<!-- ESCREVER: por que escolheu esse dataset e quais perguntas queria responder -->
+Esse pipeline tem o objetivo de extrair, transformar e carregar os dados do dataset Brazilian E-Commerce da Olist,
+enriquecidos com dados do IBGE. O resultado final é gravado em arquivos CSV e em tabelas de um banco SQLite.
 
 ## Fontes de dados
 
@@ -84,6 +85,17 @@ Executando tarefa: Carregar
 Tarefa Carregar finalizada com sucesso.
 ```
 
+### Desenvolvimento
+
+O projeto usa [pre-commit](https://pre-commit.com/) com o [ruff](https://docs.astral.sh/ruff/) para lint e
+formatação. Os hooks rodam a cada commit.
+
+```bash
+pip install -e .[dev]
+pre-commit install
+pre-commit run --all-files    # para rodar manualmente em todos os arquivos
+```
+
 ## Etapas
 
 ### Extrair
@@ -148,8 +160,26 @@ Em caso de erro:
 
 ## Resultados
 
-<!-- ESCREVER: o que os dados mostraram -->
+Os números abaixo vêm das tabelas geradas na etapa de carga.
+
+- **Atraso e satisfação**: pedidos entregues com atraso têm nota média de 2,27, contra 4,29 dos entregues no prazo.
+  Foi o resultado mais claro da análise.
+- **Pontualidade geral**: 93,2% dos pedidos chegaram no prazo, com mediana de 10 dias de entrega.
+- **Diferenças regionais**:
+  - SP é o estado com entrega mais rápida, 8,3 dias em média;
+  - Roraima é o mais lento, com 29 dias;
+  - Alagoas tem a pior pontualidade, com 78,6% dos pedidos no prazo;
+  - o Sudeste concentra 68,6% dos pedidos.
+- **Frete**: 63,8% das vendas são interestaduais, com frete médio de R$ 23,63, contra R$ 13,45 quando cliente e
+  vendedor estão no mesmo estado.
+- **Black Friday**: em novembro de 2017 os pedidos saltaram de 4.478 (outubro) para 7.288, alta de 63%.
+- **Categorias**: beleza e saúde lidera em faturamento. Em cama, mesa e banho, o frete chega a quase 20% do preço.
+- **Pagamento**: 75,5% dos pedidos foram pagos com cartão de crédito e 19,9% com boleto.
 
 ## Decisões e limitações
 
-<!-- ESCREVER: escolhas feitas no tratamento e o que poderia melhorar -->
+- **Só pedidos entregues**: como a análise é focada em entrega, pedidos cancelados ou ainda em trânsito ficaram de
+  fora (2.971 pedidos, cerca de 3% do total).
+- **Granularidade por item**: a stage tem uma linha por item vendido. Nas análises por pedido, as linhas repetidas
+  do mesmo pedido são removidas antes de calcular as médias.
+- **Período**: 2016 tem poucos pedidos, então as análises mensais fazem mais sentido a partir de 2017.
