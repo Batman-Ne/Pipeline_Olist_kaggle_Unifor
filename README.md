@@ -25,7 +25,7 @@ Os dados não ficam no repositório, a própria pipeline baixa tudo na etapa de 
 ## Estrutura
 
 ```
-pipeline-olist/
+Pipeline_Olist_kaggle_Unifor/
 ├── src/
 │   ├── main.py                    # executável principal
 │   └── olist_pipeline/            # pacote
@@ -56,8 +56,8 @@ pipeline-olist/
 Requer Python 3.10 ou superior.
 
 ```bash
-git clone <url-do-repositorio>
-cd pipeline-olist
+git clone https://github.com/Batman-Ne/Pipeline_Olist_kaggle_Unifor.git
+cd Pipeline_Olist_kaggle_Unifor
 
 python -m venv .venv
 .venv\Scripts\activate          # Windows
